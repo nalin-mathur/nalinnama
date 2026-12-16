@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('essays', ({ data }) => !data.draft);
+  return essays.map((essay) => ({ params: { id: essay.id }, props: { essay } }));
+}
+
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+const date = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric'
+}).format(essay.data.publishedAt);
+---
+
+<BaseLayout title={essay.data.title} description={essay.data.description}>
+  <article class="essay">
+    <header>
+      <a href="/#writing">← All writing</a>
+      <h1>{essay.data.title}</h1>
+      <p>{essay.data.description}</p>
+      <time datetime={essay.data.publishedAt.toISOString()}>{date}</time>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .essay { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .essay > header { padding: 92px 0 72px; border-bottom: 1px solid var(--line); }
+  .essay > header > a { color: var(--accent); font-size: .78rem; font-weight: 600; text-decoration: none; }
+  .essay h1 { max-width: 900px; margin: 42px 0 24px; font: 400 clamp(3.4rem, 8vw, 7rem)/.91 'Newsreader', serif; letter-spacing: -.05em; }
+  .essay > header > p { max-width: 650px; color: var(--muted); font: 400 1.25rem/1.55 'Newsreader', serif; }
+  .essay time { display: block; margin-top: 30px; color: var(--muted); font-size: .75rem; }
+
+  .prose { width: min(680px, 100%); margin: 74px auto 150px; font: 400 1.24rem/1.75 'Newsreader', serif; }
+  .prose p { margin: 0 0 1.45em; }
+  .prose h2 { margin: 2em 0 .65em; font: 500 2.1rem/1.1 'Newsreader', serif; letter-spacing: -.025em; }
+  .prose h3 { margin: 1.8em 0 .6em; font: 500 1.5rem/1.2 'Newsreader', serif; }
+  .prose a { color: var(--accent); text-underline-offset: 3px; }
+  .prose blockquote { margin: 2.2em 0; padding: .2em 0 .2em 1.2em; border-left: 2px solid var(--accent); color: var(--muted); font-size: 1.28em; line-height: 1.5; }
+  .prose img, .prose video { display: block; width: min(900px, 100vw - 40px); max-width: none; height: auto; margin: 2.5em 50%; transform: translateX(-50%); border-radius: 2px; }
+  .prose figcaption { color: var(--muted); font: 400 .75rem/1.5 'DM Sans', sans-serif; text-align: center; }
+  .prose hr { margin: 3em 0; border: 0; text-align: center; }
+  .prose hr::after { content: '· · ·'; color: var(--muted); letter-spacing: .5em; }
+  @media (max-width: 620px) {
+    .essay { width: calc(100% - 28px); }
+    .essay > header { padding: 70px 0 55px; }
+    .prose { margin: 55px auto 100px; font-size: 1.15rem; }
+  }
+</style>

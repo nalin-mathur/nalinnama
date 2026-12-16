@@ -1,0 +1,118 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Nalin Nama',
+  description = 'Essays, notes, and reflections by Nalin.',
+} = Astro.props;
+
+const pageTitle = title === 'Nalin Nama' ? title : `${title} — Nalin Nama`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Nalin Nama home">Nalin Nama</a>
+      <nav aria-label="Main navigation">
+        <a href="/#writing">Writing</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} Nalin</span>
+      <span>Made slowly, with care.</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f4f0e8;
+    --ink: #21251f;
+    --muted: #686d62;
+    --line: #d6d0c3;
+    --accent: #b84d2f;
+    --accent-soft: #e9d6ca;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-synthesis: none;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,.72), transparent 32rem),
+      var(--paper);
+  }
+
+  a { color: inherit; }
+
+  .site-header,
+  footer {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header {
+    height: 92px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wordmark {
+    font: 500 1.35rem/1 'Newsreader', serif;
+    text-decoration: none;
+    letter-spacing: -.02em;
+  }
+
+  nav { display: flex; gap: 26px; }
+  nav a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+
+  main { min-height: calc(100vh - 190px); }
+
+  footer {
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-block: 30px 44px;
+    font-size: .78rem;
+  }
+
+  ::selection { background: var(--accent-soft); }
+
+  @media (max-width: 620px) {
+    .site-header, footer { width: min(100% - 28px, 1120px); }
+    .site-header { height: 74px; }
+    nav { gap: 16px; }
+    footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+  }
+</style>
