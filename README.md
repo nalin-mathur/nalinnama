@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# nalinnama
-Personal Blog
-=======
 # Nalin Nama
 
 The source code for [nalinnama.com](https://nalinnama.com), built with [Astro](https://astro.build/). The finished site is static: fast, inexpensive to host, and entirely controlled by this repository.
@@ -25,7 +21,7 @@ npm run build
 2. Rename it to a short URL-friendly name, such as `learning-to-notice.md`.
 3. Fill in the title, description, and date at the top.
 4. Paste the essay below the second `---` line and set `draft: false`.
-5. Commit and push. Cloudflare Pages will publish it automatically.
+5. Commit and push. GitHub Pages will publish it automatically.
 
 Google Docs formatting does not copy perfectly into Markdown. Plain paragraphs paste cleanly. Use these markers for structure:
 
@@ -69,4 +65,3 @@ Large videos are better uploaded to YouTube or Vimeo and embedded, so the websit
 - `public/media/` — images and small videos
 
 Everything here is editable. There is no proprietary site builder or GoDaddy template involved.
->>>>>>> origin/main
