@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const essays = (await getCollection('essays', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const formatDate = (date: Date) => new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric'
+}).format(date);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="eyebrow">Essays · Notes · Reflections</p>
+    <h1>A place for thoughts<br />worth sitting with.</h1>
+    <p class="intro">
+      I’m Nalin. This is where I write to understand what I think—about life,
+      technology, creativity, and whatever else refuses to leave me alone.
+    </p>
+    <a class="down" href="#writing">Read the writing <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section class="writing" id="writing">
+    <div class="section-heading">
+      <h2>Latest writing</h2>
+      <span>{essays.length} {essays.length === 1 ? 'piece' : 'pieces'}</span>
+    </div>
+
+    <div class="essay-list">
+      {essays.map((essay, index) => (
+        <a class="essay-card" href={`/writing/${essay.id}/`}>
+          <span class="number">{String(index + 1).padStart(2, '0')}</span>
+          <div class="essay-copy">
+            <h3>{essay.data.title}</h3>
+            <p>{essay.data.description}</p>
+          </div>
+          <time datetime={essay.data.publishedAt.toISOString()}>
+            {formatDate(essay.data.publishedAt)}
+          </time>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero,
+  .writing {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .hero { padding: 112px 0 132px; }
+
+  .eyebrow {
+    margin: 0 0 32px;
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 850px;
+    font: 400 clamp(4rem, 8vw, 7.6rem)/.86 'Newsreader', serif;
+    letter-spacing: -.055em;
+  }
+
+  .intro {
+    max-width: 610px;
+    margin: 42px 0 36px clamp(0px, 16vw, 185px);
+    color: var(--muted);
+    font: 400 clamp(1.08rem, 2vw, 1.35rem)/1.65 'Newsreader', serif;
+  }
+
+  .down {
+    display: inline-flex;
+    gap: 18px;
+    margin-left: clamp(0px, 16vw, 185px);
+    color: var(--ink);
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .down span { color: var(--accent); }
+
+  .writing { padding-bottom: 140px; }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .section-heading h2 { margin: 0; font: 500 1.1rem/1 'Newsreader', serif; }
+  .section-heading span { color: var(--muted); font-size: .72rem; }
+
+  .essay-card {
+    display: grid;
+    grid-template-columns: 56px 1fr 150px 26px;
+    gap: 18px;
+    align-items: start;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: color .18s ease, padding .18s ease;
+  }
+  .essay-card:hover { color: var(--accent); padding-left: 8px; }
+  .number, time { color: var(--muted); font-size: .72rem; }
+  .essay-copy h3 { margin: -5px 0 8px; font: 400 2rem/1.1 'Newsreader', serif; }
+  .essay-copy p { max-width: 570px; margin: 0; color: var(--muted); font: 400 1rem/1.5 'Newsreader', serif; }
+  .arrow { text-align: right; }
+
+  @media (max-width: 700px) {
+    .hero, .writing { width: min(100% - 28px, 1120px); }
+    .hero { padding: 84px 0 100px; }
+    h1 { font-size: clamp(3.25rem, 17vw, 5rem); }
+    .intro, .down { margin-left: 0; }
+    .intro { margin-top: 36px; }
+    .essay-card { grid-template-columns: 34px 1fr 20px; }
+    .essay-copy h3 { font-size: 1.65rem; }
+    time { grid-column: 2; grid-row: 2; }
+    .arrow { grid-column: 3; grid-row: 1; }
+  }
+</style>
